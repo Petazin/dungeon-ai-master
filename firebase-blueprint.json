@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the platform",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "A D&D style campaign managed by the AI DM",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "members": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "knowledgeBase": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "ownerId", "members", "createdAt", "updatedAt"]
+    },
+    "Character": {
+      "title": "Character",
+      "description": "A player character in a campaign",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "class": { "type": "string" },
+        "race": { "type": "string" },
+        "level": { "type": "number" },
+        "stats": { "type": "object" },
+        "inventory": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "name", "level", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A chat message in the campaign",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "type": { "type": "string", "enum": ["system", "dm", "player"] },
+        "text": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["senderId", "senderName", "type", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Campaigns"
+    },
+    "campaigns/{campaignId}/characters/{characterId}": {
+      "schema": { "$ref": "#/entities/Character" },
+      "description": "Player characters participating in the campaign. Controlled by members."
+    },
+    "campaigns/{campaignId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Chat log for the campaign"
+    }
+  }
+}

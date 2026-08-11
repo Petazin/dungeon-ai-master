@@ -1,0 +1,6 @@
+{
+  "name": "Dungeon AI Master",
+  "description": "A multiplayer AI-driven Dungeon Master for D&D style campaigns.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
